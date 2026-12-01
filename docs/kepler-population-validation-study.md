@@ -85,4 +85,14 @@ Secondary outcomes include out-of-transit robust scatter, cadence retention, tra
 
 ## Current status and next step
 
-The deterministic 36-target sample frame is generated and tested. The next implementation milestone is the archive-eligibility audit: retrieve the required MAST products, validate target/product identity and quantify coverage before locking the final sample. Only after that gate should the physical injection model and outcome thresholds be frozen.
+**Archive eligibility completed on 1 December 2026; the sample is locked without replacements.** The NASA Exoplanet Archive TAP query returned ephemerides and quoted uncertainties for all 36 selected KOIs, with all 36 KOI-to-KIC mappings and dispositions matching the frozen sample frame.
+
+MAST inventory located and downloaded 565 DR25 long-cadence FITS products (232.92 MiB). Every product passed host, quarter, release, BKJD/TDB, required-column and unique-cadence checks. All 565 downloads match the MAST S3 ETag MD5 and have local SHA-256 values recorded. The original FITS tables were read directly with Astropy so all source cadence rows, including invalid and quality-flagged rows, remain visible to the audit.
+
+All 36 targets pass the predeclared criteria: at least three adequately sampled predicted events, at least five transit durations of aggregate usable out-of-transit baseline, and maximum propagated ephemeris timing uncertainty no greater than half the transit duration. The least-covered target is K08033.01 with three events; K05627.01 is closest to the uncertainty limit at 90.4% of half-duration. K06038.01 has only two available quarters but still contains ten adequately sampled events. No replacements were required; the locked sample remains 12/12/12 across 36 unique hosts.
+
+The full target-by-target results and data-integrity notes are in [the MAST archive eligibility audit](kepler-population-archive-audit.md). The authoritative locked sample is data/studies/kepler-population-sample-locked-2026-12-01.json; the raw FITS files and the 1 December ephemeris snapshot are retained under data/raw/.
+
+The audit also records an archive FITS checksum-card issue: the primary HDU checksum verifies, while the cadence-table and auxiliary HDU checksum cards do not. This same pattern occurs in the earlier pinned Q4 products. Since all downloaded bytes match the MAST S3 ETag MD5 and are pinned by SHA-256, the card status is documented separately rather than treated as transfer corruption.
+
+**Next step:** freeze the physical transit-model implementation and parameter grid, then predeclare exact numerical outcome thresholds before generating injection outcomes. Keep unflattened PDCSAP as the application baseline and preserve the distinction between archive disposition and event-level astrophysical truth.
