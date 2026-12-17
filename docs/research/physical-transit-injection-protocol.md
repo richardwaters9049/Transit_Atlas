@@ -8,9 +8,17 @@ Use `batman-package==2.5.2` (Python import `batman`) with quadratic limb darkeni
 
 The dependency pin must be added to `reference/requirements.txt`; record the resolved version in each output. Numerical acceptance requires synthetic noiseless integration convergence: factors 15 and 31 must differ by at most 0.1% of injected depth and 0.1% of duration at the cadence samples used for recovery. If this criterion fails for any supported geometry, increase and freeze a factor that passes before real-sample outcomes.
 
+## Geometry correction (amendment)
+
+The initial amendment incorrectly combined catalogue duration with an independent `a/R*` grid and also recorded duration without deriving it from the model. Batman's geometry determines first-to-fourth-contact duration. For a circular orbit, define `k=Rp/R*`, `cos(i)=b/(a/R*)`, and `s=sin(pi*T14/P)`. Then
+
+`T14 = (P/pi) asin(sqrt((1+k)^2-b^2) / sqrt((a/R*)^2-b^2))`.
+
+The initial orbital grid takes precedence for controlled geometry. Catalogue duration is retained as source metadata and is not claimed to be reproduced. Every model duration is derived from the stated geometry and reported alongside the catalogued duration. Exclude combinations where `b >= 1+k`, `b >= a/R*`, or the arcsine argument is outside `(0,1]`. This avoids inventing stellar density to force agreement with measured duration. The amendment is committed before the corrected generator; the original history remains in Git.
+
 ## Declared injection grid
 
-For each locked KOI use observed catalogue period and duration as the target signal regime. Three target-relative depth levels are 0.5, 1.0 and 2.0 times the pinned catalogue depth; map each depth to radius ratio `Rp/R*=sqrt(depth_fraction)` as an explicitly approximate small-planet conversion. Label this radius ratio **synthetic**, not measured. Use scaled semimajor-axis ratios `a/R*=8, 12, 20` and impact parameters `b=0, 0.5, 0.9`, plus a grazing case `b=1.0` only when `b < 1 + Rp/R*` and the model yields a nonzero transit. Exclude geometrically impossible combinations with a recorded reason. Fixed quadratic limb darkening coefficients are `u1=0.4, u2=0.2`, labeled assumed synthetic because the locked catalogue does not provide validated per-target coefficients. Do not infer missing stellar radius, mass, density, limb darkening or eccentricity; assume circular geometry for the controlled grid and record every assumption.
+Use the pinned catalogue period and depth; catalogue duration remains metadata only. Three depth levels are 0.5, 1.0 and 2.0 times catalogue depth; map each to `Rp/R*=sqrt(depth_fraction)` as an explicitly approximate small-planet conversion, labeled **synthetic**, not measured. Use `a/R*=8, 12, 20` and `b=0, 0.5, 0.9`, plus `b=1.0` when valid. Derive `T14` from the formula above for every configuration and record it in hours. Fixed quadratic limb-darkening coefficients are `u1=0.4, u2=0.2`, explicitly synthetic. Do not infer missing stellar radius, mass, density, limb darkening or eccentricity; assume circular geometry for the controlled grid and record every assumption.
 
 Offsets use the existing deterministic 48-point phase grid (`phase_fraction = j/48`, j=0…47), retaining at most the first 12 eligible offsets per configuration in ascending j. No random numbers are used (seed is null). Inject only into a copy of the quarter's original PDCSAP flux. Preserve cadence identity, quality, error, source arrays and FITS bytes. Process quarter/gap segments independently; never stitch or fill gaps. Skip each event that intersects the real ephemeris transit mask or a gap wider than five times the median accepted cadence spacing; ledger every skip and reason.
 
