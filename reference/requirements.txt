@@ -6,4 +6,4 @@ threadpoolctl==3.6.0
 lightkurve==2.6.0
 astropy==8.0.2
 matplotlib==3.11.2
-batman-package==2.5.3
+batman-package==2.5.2
