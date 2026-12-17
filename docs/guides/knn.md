@@ -89,7 +89,7 @@ The held-out test set contains 776 usable labelled signals from hosts excluded f
 
 These are agreement figures against the archive dispositions in this particular complete-case snapshot. They are not a measured probability that an unresolved candidate is a planet, and they do not establish that the archive labels are error-free. The evaluation also records cases where KNN disagrees with the archive, performance by signal-to-noise band, and a sensitivity test that removes one of the strongly correlated features.
 
-See [Held-out Kepler evaluation](evaluation.md) for the full protocol, confusion counts, coverage and failure cases. The machine-readable result is [held-out.json](../data/evaluation/held-out.json).
+See [Held-out Kepler evaluation]../research/evaluation.md) for the full protocol, confusion counts, coverage and failure cases. The machine-readable result is [held-out.json](../data/evaluation/held-out.json).
 
 ## What the result does and does not mean
 
@@ -116,7 +116,7 @@ The main implementation and supporting evidence are here:
 | [`reference/export_desktop.py`](../reference/export_desktop.py) | Fits the scaler and PCA, then freezes the parameters and catalogue for the desktop app |
 | [`crates/atlas-core/src/lib.rs`](../crates/atlas-core/src/lib.rs) | Rust scaling, host exclusion, exact top-five search, tie-breaking and contribution values |
 | [`data/fixtures/K00115.03.json`](../data/fixtures/K00115.03.json) | Full-precision Python reference result for a real candidate lookup |
-| [`docs/evaluation.md`](evaluation.md) | Evaluation design and results |
+| [`docs/research/evaluation.md`]../research/evaluation.md) | Evaluation design and results |
 
 Run the following from the repository root after installing the [Python requirements](../reference/requirements.txt) and Rust toolchain:
 
@@ -129,4 +129,4 @@ cargo test -p atlas-core --locked
 
 The Rust test compares the real candidate's five neighbours and all 40 feature contributions with the Python fixture to a tolerance of \(10^{-12}\). The Python evaluation independently calculates the validation and test results from the pinned catalogue snapshot.
 
-Further reading: [Data and methods](methods.md) · [Mathematics](mathematics.md) · [Research roadmap](research-roadmap.md).
+Further reading: [Data and methods](methods.md) · [Mathematics](mathematics.md) · [Research roadmap]../research/research-roadmap.md).

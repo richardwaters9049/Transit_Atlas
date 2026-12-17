@@ -183,6 +183,6 @@ This is why Transit Atlas never treats visual closeness in the 3D scene as the e
 | [`crates/atlas-core/src/lib.rs`](../crates/atlas-core/src/lib.rs) | Applies the eight transforms/scales, calculates squared deltas and exact Euclidean distances |
 | [`crates/atlas-core/src/projection_audit.rs`](../crates/atlas-core/src/projection_audit.rs) | Compares projected and full-dimensional distances and calculates omitted shares |
 | [`data/generated/catalogue.json`](../data/generated/catalogue.json) | Frozen feature statistics, PCA centre/components, variance ratios and projected observations |
-| [`docs/mathematics.md`](mathematics.md) | Extended derivations for PCA, sensitivity, release comparison and evaluation |
+| [`docs/guides/mathematics.md`](mathematics.md) | Extended derivations for PCA, sensitivity, release comparison and evaluation |
 
 Further reading: [The eight-dimensional feature space](eight-dimensional-space.md) · [K-nearest neighbours](knn.md) · [Data and methods](methods.md).

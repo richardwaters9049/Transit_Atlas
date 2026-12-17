@@ -38,13 +38,13 @@ The app preloads the catalogue and the first ranking during a 5.4-second orbital
 
 Search by Kepler Object of Interest (KOI) ID or click a candidate in the plot. Drag to orbit. Scroll up to zoom out or down to zoom in. Select **Focus on neighbours** to frame the query and its five nearest matches. Click a ranked neighbour to open its distance breakdown. **Expand 3D** opens the live scene in a full-window view and preserves the camera when you return.
 
-The three displayed principal components retain 70.0% of training variance. Rust ranks neighbours using all eight standardised measurements and excludes signals that share the query’s star. Open **3D ranking example** for a small demonstration of how the ranking changes when dimensions are dropped. Archive labels describe the catalogue’s dispositions. Planet confirmation requires independent evidence. [Data and methods](docs/methods.md)
+The three displayed principal components retain 70.0% of training variance. Rust ranks neighbours using all eight standardised measurements and excludes signals that share the query’s star. Open **3D ranking example** for a small demonstration of how the ranking changes when dimensions are dropped. Archive labels describe the catalogue’s dispositions. Planet confirmation requires independent evidence. [Data and methods](docs/guides/methods.md)
 
 ### Audit the 3D projection
 
 Select **Audit projection** to compare the three-component and eight-dimensional rankings for all 1,872 candidates. Filter the 3D map by how many neighbours the two top-five lists share. The inspector shows the projected distance, full distance, full rank and share of squared distance omitted by the projection for each of the five closest points in 3D.
 
-Start with `K00115.03`. Its closest reference in 3D, `K08264.01`, ranks 1,836th in eight dimensions. **Strongest mismatch** jumps to `K00622.01`, where the closest point in 3D ranks 5,157th overall. **Focus on both rankings** frames the selected candidate and both sets of neighbours. [Projection audit method](docs/methods.md#projection-audit)
+Start with `K00115.03`. Its closest reference in 3D, `K08264.01`, ranks 1,836th in eight dimensions. **Strongest mismatch** jumps to `K00622.01`, where the closest point in 3D ranks 5,157th overall. **Focus on both rankings** frames the selected candidate and both sets of neighbours. [Projection audit method](docs/guides/methods.md#projection-audit)
 
 ![Projection audit showing the 3D and 8D neighbour sets for K00622.01](docs/screenshots/projection-audit.png)
 
@@ -58,7 +58,7 @@ Select **Explore uncertainty** to calculate 64 scenarios within the candidate’
 
 Search for `K00100.01` and select **Check exact bounds**. The app compares the nominal nearest reference with every eligible challenger over the full box of quoted measurement ranges. It found a set of values that changes the 8D winner from `K03457.01` to `K00121.01`. All 64 sampled scenarios keep the original winner. Use **Catalogue values** and **Show witness** to switch between their 3D positions, measurements and rankings.
 
-The inspector lists the bounds and the smallest squared-distance gap against the displayed challenger. A gap within the numerical tolerance is reported as a near tie. The bounds vary the query while the reference measurements stay fixed. [Derivation and independent reproduction](docs/research-roadmap.md#checked-example-from-the-current-data)
+The inspector lists the bounds and the smallest squared-distance gap against the displayed challenger. A gap within the numerical tolerance is reported as a near tie. The bounds vary the query while the reference measurements stay fixed. [Derivation and independent reproduction](docs/research/research-roadmap.md#checked-example-from-the-current-data)
 
 ![Exact rank sensitivity for K00100.01 with the witness and catalogue positions and quoted measurement ranges](docs/screenshots/exact-sensitivity.png)
 
@@ -70,7 +70,7 @@ Search for `K00005.01` and select **Compare releases**. Switch between **DR24** 
 
 ### Save and replay a study
 
-**Save study…** records the candidate, selected neighbour, active scenario, exact-bound result, release or projection filter, and camera in a portable `.atlas.json` file. The file includes the projected positions and eight-dimensional distance contributions. Version 2 studies also retain the selected Kepler product identity, signal ephemeris and processing fingerprint. **Open study…** verifies those fingerprints and recalculates the evidence before restoring the view. Version 1 studies remain readable; they predate the light-curve replay check. [Study format and replay contract](docs/study-files.md).
+**Save study…** records the candidate, selected neighbour, active scenario, exact-bound result, release or projection filter, and camera in a portable `.atlas.json` file. The file includes the projected positions and eight-dimensional distance contributions. Version 2 studies also retain the selected Kepler product identity, signal ephemeris and processing fingerprint. **Open study…** verifies those fingerprints and recalculates the evidence before restoring the view. Version 1 studies remain readable; they predate the light-curve replay check. [Study format and replay contract](docs/guides/study-files.md).
 
 A replayable exact-rank example is included at [`data/studies/2026-11-15-K00100-exact-witness.atlas.json`](data/studies/2026-11-15-K00100-exact-witness.atlas.json). It opens on `K00100.01` with the witness for `K00121.01` selected. Save your own investigations in `data/studies/` or another location of your choice.
 
@@ -78,7 +78,7 @@ A replayable exact-rank example is included at [`data/studies/2026-11-15-K00100-
 
 Search for K00115.03. The inspector includes phase-folded Kepler Q4 observations for the candidate and its nominal nearest reference, K02961.01. Each series is folded around its own NASA Exoplanet Archive ephemeris. The display uses median-normalised PDCSAP flux in ppm and marks the catalogue transit duration.
 
-The original DR25 FITS products, ephemeris snapshot, product URIs, SHA-256 checksums and derived cadence arrays are stored with the project. The plotted documents can be replayed offline and are checked against their original FITS files by the Python test suite. [Light-curve mathematics and provenance](docs/light-curves.md)
+The original DR25 FITS products, ephemeris snapshot, product URIs, SHA-256 checksums and derived cadence arrays are stored with the project. The plotted documents can be replayed offline and are checked against their original FITS files by the Python test suite. [Light-curve mathematics and provenance](docs/guides/light-curves.md)
 
 ![Transit Atlas showing the independently phase-folded candidate and reference Kepler Q4 light curves, with cadence counts and product checksums](docs/screenshots/light-curves.png)
 
@@ -117,20 +117,20 @@ python reference/import_kepler_lightcurve.py --koi-id K02961.01 --role reference
 
 The importer uses the committed NASA Exoplanet Archive ephemeris snapshot and MAST's public AWS mirror. Pass --fits /path/to/product_llc.fits to use a previously downloaded FITS file instead.
 
-The held-out evaluation tested `k = 3, 5, 7` and selected `k = 5` on validation stars. It agreed with 704 of 776 usable held-out archive labels (90.7%), compared with 59.7% for the training majority baseline. The majority baseline had higher raw agreement at signal-to-noise ratios below 10. [Evaluation protocol and failure cases](docs/evaluation.md)
+The held-out evaluation tested `k = 3, 5, 7` and selected `k = 5` on validation stars. It agreed with 704 of 776 usable held-out archive labels (90.7%), compared with 59.7% for the training majority baseline. The majority baseline had higher raw agreement at signal-to-noise ratios below 10. [Evaluation protocol and failure cases](docs/research/evaluation.md)
 
 ## Technical documentation
 
 Start with the [documentation index](docs/README.md) for a guided route through the science and implementation.
 
-- [K-nearest neighbours](docs/knn.md) explains the KNN method, the exact five-neighbour search, why `k = 5` was selected and how the held-out classifier evaluation differs from the app's exploratory lookup.
-- [Linear algebra](docs/linear-algebra.md) introduces the vectors, matrices, standardisation, Euclidean metric, feature contributions, PCA and SVD used by the project.
-- [The eight-dimensional feature space](docs/eight-dimensional-space.md) documents all eight axes, source fields, units, transforms, scaling and the distinction between the full 8D ranking and the 3D display.
-- [Mathematics](docs/mathematics.md) provides the detailed derivations, worked Kepler calculation and sensitivity mathematics.
-- [Data and methods](docs/methods.md) records catalogue coverage, feature definitions and the projection audit.
-- [Kepler light curves](docs/light-curves.md) defines the KOI-to-KIC mapping, BKJD phase folding, flux normalisation, quality filtering and provenance contract.
-- [Held-out evaluation](docs/evaluation.md) describes the host-based protocol, baselines and failure cases.
-- [Research roadmap](docs/research-roadmap.md) derives the exact check, reproduces a ranking-change witness and tracks the archived-observation integration.
+- [K-nearest neighbours](docs/guides/knn.md) explains the KNN method, the exact five-neighbour search, why `k = 5` was selected and how the held-out classifier evaluation differs from the app's exploratory lookup.
+- [Linear algebra](docs/guides/linear-algebra.md) introduces the vectors, matrices, standardisation, Euclidean metric, feature contributions, PCA and SVD used by the project.
+- [The eight-dimensional feature space](docs/guides/eight-dimensional-space.md) documents all eight axes, source fields, units, transforms, scaling and the distinction between the full 8D ranking and the 3D display.
+- [Mathematics](docs/guides/mathematics.md) provides the detailed derivations, worked Kepler calculation and sensitivity mathematics.
+- [Data and methods](docs/guides/methods.md) records catalogue coverage, feature definitions and the projection audit.
+- [Kepler light curves](docs/guides/light-curves.md) defines the KOI-to-KIC mapping, BKJD phase folding, flux normalisation, quality filtering and provenance contract.
+- [Held-out evaluation](docs/research/evaluation.md) describes the host-based protocol, baselines and failure cases.
+- [Research roadmap](docs/research/research-roadmap.md) derives the exact check, reproduces a ranking-change witness and tracks the archived-observation integration.
 
 ## Project layout
 
