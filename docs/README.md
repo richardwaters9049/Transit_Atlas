@@ -36,3 +36,7 @@ The [`screenshots/`](screenshots/) directory contains current application captur
 ## Reproducing the project
 
 The repository [README](../README.md#verify-the-calculations) contains the installation and verification commands. The scientific documents link to the corresponding Python reference, Rust implementation, pinned data and machine-readable results so that explanations can be checked against the code.
+
+## Python reproducibility
+
+See [Python environment and Kepler replay](python-environment.md) for the supported interpreter, pinned requirements, local virtual environment commands, FITS asset hashes and replay procedure.
