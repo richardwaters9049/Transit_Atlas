@@ -1,5 +1,7 @@
 # Research roadmap
 
+The physical injection protocol amendment is frozen in [physical-transit-injection-protocol.md](physical-transit-injection-protocol.md). Implementation and tests are tracked separately; the 36-target outcome analysis remains unrun until protocol review.
+
 ## The first research use case
 
 Develop Transit Atlas for researchers triaging Kepler candidates for further vetting. Start with one question. **Can plausible changes in the fitted measurements change which archived signals are most comparable, and what does the underlying light curve show in that case?**
