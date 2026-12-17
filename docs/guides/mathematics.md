@@ -119,7 +119,7 @@ For evaluation only, the KNN classifier takes the majority archive label among t
 
 The chosen $k=5$ matched 704 of 776 usable test labels. The recalls were $295/313$ for confirmed objects and $409/463$ for false positives. This gives $704/776=90.7\%$ agreement and $(295/313+409/463)/2=91.3\%$ balanced agreement. The overall majority baseline matched $463/776=59.7\%$. Below a signal-to-noise ratio of 10, it matched 93.7% versus 83.5% for KNN. These figures measure agreement with recorded archive labels in the complete-case subset.
 
-For exploration, the desktop flags mixed neighbour dispositions and fifth-neighbour distances strictly above the 95th percentile of validation fifth-neighbour distances, approximately 1.4301 for this snapshot. This threshold describes distance under the fitted metric. Both flags can be absent even when every neighbour disagrees with the archive result. [Evaluation protocol and failure cases](evaluation.md) · [Machine-readable results](../data/evaluation/held-out.json)
+For exploration, the desktop flags mixed neighbour dispositions and fifth-neighbour distances strictly above the 95th percentile of validation fifth-neighbour distances, approximately 1.4301 for this snapshot. This threshold describes distance under the fitted metric. Both flags can be absent even when every neighbour disagrees with the archive result. [Evaluation protocol and failure cases]../research/evaluation.md) · [Machine-readable results](../data/evaluation/held-out.json)
 
 ## Reproduce the results
 
