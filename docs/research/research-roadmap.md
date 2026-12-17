@@ -2,6 +2,8 @@
 
 The physical injection protocol amendment is frozen in [physical-transit-injection-protocol.md](physical-transit-injection-protocol.md). Implementation and tests are tracked separately; the 36-target outcome analysis remains unrun until protocol review.
 
+The Python prototype now includes circular-geometry duration derivation, synthetic parameter grid, deterministic offset ledger, paired injection, separate control categories, descriptive recovery and host-cluster bootstrap helpers. Synthetic tests pass. This is implementation evidence only; no 36-target outcomes or scientific conclusions have been produced. Independent review is required before population execution.
+
 ## The first research use case
 
 Develop Transit Atlas for researchers triaging Kepler candidates for further vetting. Start with one question. **Can plausible changes in the fitted measurements change which archived signals are most comparable, and what does the underlying light curve show in that case?**

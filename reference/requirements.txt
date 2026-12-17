@@ -7,3 +7,4 @@ lightkurve==2.6.0
 astropy==8.0.2
 matplotlib==3.11.2
 batman-package==2.5.2
+setuptools==80.9.0

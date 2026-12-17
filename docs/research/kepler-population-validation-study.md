@@ -54,7 +54,7 @@ Proposed minimum eligibility screen: at least three individually identifiable ob
 
 ## Physical transit injections
 
-The frozen implementation, parameter grid, numerical acceptance test, recovery gates and control definitions are specified in [the physical-injection protocol amendment](physical-transit-injection-protocol.md). That amendment must be committed before any outcome generation from the locked sample.
+The frozen implementation, parameter grid, numerical acceptance test, recovery gates and control definitions are specified in [the physical-injection protocol amendment](physical-transit-injection-protocol.md). The corrected prototype is implemented and tested on synthetic arrays only; the locked 36-target outcome analysis remains unrun pending review.
 
 The previous studies used trapezoidal probes. This population study must add limb-darkened physical transit injections before making a broad preservation claim. Use a named, version-pinned transit-model implementation and record its version, parameters, units and numerical settings. The injection generator must support physically plausible impact parameter, scaled semi-major axis, radius ratio, limb-darkening coefficients and exposure-time integration. Do not infer missing stellar or orbital parameters silently: use documented catalogue values where suitable, otherwise use a declared parameter grid and label it as synthetic.
 
