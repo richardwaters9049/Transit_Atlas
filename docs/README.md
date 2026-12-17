@@ -18,6 +18,7 @@ Start with the guides, then consult research and validation records for methods 
 - [Research roadmap](research/research-roadmap.md)
 - [Kepler population validation study](research/kepler-population-validation-study.md)
 - [Kepler population archive audit](research/kepler-population-archive-audit.md)
+- [Physical transit injection protocol](research/physical-transit-injection-protocol.md)
 - [PDCSAP/SAP sensitivity, detrending and multi-quarter studies](research/)
 
 ## Audits and validation
