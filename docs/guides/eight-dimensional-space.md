@@ -122,8 +122,8 @@ These limitations are why Transit Atlas exposes distance contributions, uncertai
 | [`data/generated/catalogue.json`](../data/generated/catalogue.json) | Frozen means, scales, PCA parameters, variance ratios and display coordinates |
 | [`crates/atlas-core/src/lib.rs`](../crates/atlas-core/src/lib.rs) | Rust application feature transform and full 8D distance calculation |
 | [`crates/atlas-core/src/projection_audit.rs`](../crates/atlas-core/src/projection_audit.rs) | Comparison between 3D projected distances and 8D distances |
-| [`docs/mathematics.md`](mathematics.md) | Full derivations and worked calculations |
-| [`docs/methods.md`](methods.md) | Catalogue coverage, evaluation protocol and projection-audit results |
+| [`docs/guides/mathematics.md`](mathematics.md) | Full derivations and worked calculations |
+| [`docs/guides/methods.md`](methods.md) | Catalogue coverage, evaluation protocol and projection-audit results |
 
 To reproduce the reference lookup from the repository root:
 

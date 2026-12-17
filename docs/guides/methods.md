@@ -29,7 +29,7 @@ The [audit command](../README.md#verify-the-calculations) reports exclusion coun
 
 For repeatable evaluation, each labelled host has a stable partition. Take the first eight bytes of SHA-256 of the decimal `kepid`, read them as a big-endian integer, and take the remainder modulo 10. Buckets 0–7 are training, 8 is validation and 9 is test. This gives 5,783 training, 768 validation and 776 test references after filtering. The scaler fits population means and standard deviations on the training references only and uses a scale of 1 for constant features. The report records those parameters for the desktop implementation.
 
-The search ranks by the sum of the eight squared differences between scaled coordinates and breaks ties by KOI ID. The displayed distance is the square root of that sum. Each feature’s share is its squared difference divided by the total. A zero-distance match has undefined shares, shown as JSON `null`. Labelled signals from the query’s host are excluded from ranking. A candidate can share a host with scaler training rows during exploratory lookup. The [held-out evaluation](evaluation.md) uses disjoint host partitions.
+The search ranks by the sum of the eight squared differences between scaled coordinates and breaks ties by KOI ID. The displayed distance is the square root of that sum. Each feature’s share is its squared difference divided by the total. A zero-distance match has undefined shares, shown as JSON `null`. Labelled signals from the query’s host are excluded from ranking. A candidate can share a host with scaler training rows during exploratory lookup. The [held-out evaluation]../research/evaluation.md) uses disjoint host partitions.
 
 ## Verified example
 
